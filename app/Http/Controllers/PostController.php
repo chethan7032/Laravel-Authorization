@@ -14,6 +14,7 @@ class PostController extends Controller
     public function index()
     {
         $posts=Post::all();
+        // $posts=Post::where('User_id',auth()->id())->get();
        return view('post.index', compact('posts'));
     }
 
@@ -47,7 +48,9 @@ class PostController extends Controller
     public function edit(string $id)
     {
 
-        $post = Post::findOrFail($id);
+        $post=Post::find($id);
+        // dd(auth()->id(), $post->User_id);
+
 
         //one way of using Gates
         // if(!Gate::allows('edit-post', $post)){
@@ -55,7 +58,10 @@ class PostController extends Controller
         // }
 
         //second way of using Gates
-        Gate::authorize('edit-post', $post);
+        // Gate::authorize('edit-post', $post);
+
+        //using Policies
+        Gate::authorize('update', $post);
 
 
         return view('post.edit', compact('post'));
